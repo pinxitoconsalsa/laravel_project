@@ -13,7 +13,8 @@ class EmpleadoController extends Controller
      */
     public function index()
     {
-        //
+        $empleados = Empleado::all();
+        return view('empleados.index', compact('empleados'));
     }
 
     /**
@@ -21,7 +22,7 @@ class EmpleadoController extends Controller
      */
     public function create()
     {
-        //
+        return view('empleados.create');
     }
 
     /**
@@ -29,7 +30,16 @@ class EmpleadoController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validatedData = $request->validate([
+            'nombre' => 'required|string|max:255',
+            'puesto' => 'required|string|max:255',
+            'email' => 'required|email|unique:empleados,email',
+            'fecha_contratacion' => 'required|date',
+        ]);
+
+        \App\Models\Empleado::create($validatedData);
+
+        return redirect()->route('empleados.index')->with('success', 'Empleado creado exitosamente.');
     }
 
     /**

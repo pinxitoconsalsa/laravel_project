@@ -9,7 +9,7 @@ use App\Http\Controllers\EmpleadoController;
 use App\Http\Controllers\CategoriaController;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('inicio');
 });
 
 // Rutas automáticas para los 5 CRUDs

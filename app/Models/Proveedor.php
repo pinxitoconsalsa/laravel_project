@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class Proveedor extends Model
 {
-    //
+    protected $fillable = ['nombre_empresa', 'contacto_persona', 'email', 'telefono'];
 }

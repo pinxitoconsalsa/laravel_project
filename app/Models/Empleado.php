@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class Empleado extends Model
 {
-    //
+    protected $fillable = ['nombre', 'puesto', 'email', 'fecha_contratacion'];
 }

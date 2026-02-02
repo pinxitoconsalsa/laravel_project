@@ -13,7 +13,7 @@ class ClienteController extends Controller
      */
     public function index()
     {
-        $clientes = \App\Models\Cliente::all();
+        $clientes = Cliente::all();
         return view('clientes.index', compact('clientes'));
     }
 

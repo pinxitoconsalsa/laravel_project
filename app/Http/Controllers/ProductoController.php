@@ -13,7 +13,7 @@ class ProductoController extends Controller
      */
     public function index()
     {
-        $productos = \App\Models\Producto::all();
+        $productos = Producto::all();
         return view('productos.index', compact('productos'));
     }
 

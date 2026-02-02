@@ -13,7 +13,8 @@ class ProveedorController extends Controller
      */
     public function index()
     {
-        //
+        $proveedores = Proveedor::all();
+        return view('proveedores.index', compact('proveedores'));
     }
 
     /**
@@ -21,7 +22,7 @@ class ProveedorController extends Controller
      */
     public function create()
     {
-        //
+        return view('proveedores.create');
     }
 
     /**
@@ -29,7 +30,16 @@ class ProveedorController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validatedData = $request->validate([
+            'nombre_empresa' => 'required|string|max:255',
+            'contacto_persona' => 'required|string|max:255',
+            'email' => 'required|email|unique:proveedores,email',
+            'telefono' => 'required|string|max:20',
+        ]);
+
+        \App\Models\Proveedor::create($validatedData);
+
+        return redirect()->route('proveedores.index')->with('success', 'Proveedor creado exitosamente.');
     }
 
     /**
