@@ -30,16 +30,25 @@ class ProductoController extends Controller
      */
     public function store(Request $request)
     {
+        // 1. Validación (Añadimos el PDF)
         $request->validate([
-        'nombre' => 'required',
-        'precio' => 'required|numeric',
+            'nombre' => 'required',
+            'foto' => 'image|mimes:jpg,png|max:2048',
+            'pdf' => 'nullable|mimes:pdf|max:10000', // Máximo 10MB
         ]);
 
-        // Guardamos en la base de datos
-        \App\Models\Producto::create($request->all());
+        $datos = $request->all();
 
-        // Redirigimos a la lista con un mensaje
-        return redirect()->route('productos.index')->with('success', 'Producto creado con éxito');
+        // 2. Gestión del PDF (Igual que la foto pero en carpeta 'pdfs')
+        if ($request->hasFile('pdf')) {
+            $nombrePdf = time() . '_' . $request->file('pdf')->getClientOriginalName();
+            $rutaPdf = $request->file('pdf')->storeAs('public/pdfs', $nombrePdf);
+            $datos['pdf'] = $nombrePdf;
+        }
+
+        Producto::create($datos);
+
+        return redirect()->route('productos.index')->with('success', 'Producto y PDF guardados');
     }
 
     /**

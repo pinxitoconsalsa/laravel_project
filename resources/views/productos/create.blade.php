@@ -20,6 +20,12 @@
             <label class="form-label">Stock Inicial</label>
             <input type="number" name="stock" class="form-control" value="0">
         </div>
-        <button type="submit" class="btn btn-primary">Guardar Producto</button>
+        <div class="mb-3">
+            <label for="pdf" class="form-label font-bold">Ficha Técnica (PDF)</label>
+            <input type="file" class="form-control" name="pdf" id="pdf" accept="application/pdf">
+            <small class="text-muted">Solo se permiten archivos PDF (máx. 10MB)</small>
+        </div>
+
+    <button type="submit" class="btn btn-primary">Guardar Producto</button>
     </form>
 @endsection

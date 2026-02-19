@@ -56,5 +56,15 @@
             </div>
         </div>
     </div>
+
+    <div class="d-flex justify-content-end p-3">
+    <form method="POST" action="{{ route('logout') }}">
+        @csrf
+        <button type="submit" class="btn btn-danger shadow-sm">
+            <i class="fas fa-sign-out-alt"></i> Cerrar Sesión ({{ auth()->user()->name }})
+        </button>
+    </form>
+</div>
+
 </div>
 @endsection
